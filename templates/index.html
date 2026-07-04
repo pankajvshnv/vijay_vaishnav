@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section id="about" class="code-section">
+  <div class="line-gutter">
+    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+  </div>
+  <div class="code-content">
+    <p class="code-comment"># about.py</p>
+    <p class="code-line"><span class="kw">class</span> <span class="cls">Developer</span>:</p>
+    <div class="code-indent">
+      <h1 class="hero-name">{{ profile.name }}</h1>
+      <p class="hero-role"><span class="kw">self</span>.role = <span class="str">"{{ profile.role }}"</span></p>
+      <p class="hero-bio">{{ profile.bio_long }}</p>
+
+      <div class="hero-actions">
+        <a href="{{ profile.resume_url }}" class="btn btn-editor-primary">Download Résumé</a>
+        <a href="#contact" class="btn btn-editor-outline">Get In Touch</a>
+      </div>
+
+      <div class="hero-meta">
+        <span>📍 {{ profile.location }}</span>
+        <span>✉ {{ profile.email }}</span>
+        <span><a href="{{ profile.github }}" class="meta-link">GitHub</a></span>
+        <span><a href="{{ profile.linkedin }}" class="meta-link">LinkedIn</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="code-section">
+  <div class="code-content full">
+    <p class="code-comment"># projects.py — a few things I've shipped</p>
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="row g-4 project-grid">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card">
+          <div class="project-card-head">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="project-filename">{{ project.name }}</span>
+          </div>
+          <div class="project-card-body">
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.desc }}</p>
+            <div class="stack-tags">
+              {% for skill in project.stack %}<span class="tag">{{ skill }}</span>{% endfor %}
+            </div>
+          </div>
+          <div class="project-card-foot">
+            <a href="{{ project.github }}">↗ Code</a>
+            <a href="{{ project.demo }}">↗ Demo</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="code-section">
+  <div class="code-content full">
+    <p class="code-comment"># skills.py</p>
+    <h2 class="section-title">Core Skills</h2>
+
+    <div class="skills-list">
+      {% for item in skills %}
+      <div class="skill-row">
+        <div class="skill-name">{{ item.name }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="code-section">
+  <div class="code-content full">
+    <p class="code-comment"># experience.py</p>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="timeline">
+      {% for item in timeline %}
+      <div class="timeline-row">
+        <div class="timeline-period">{{ item.period }}</div>
+        <div class="timeline-body">
+          <strong>{{ item.role }}</strong>
+          <div class="timeline-org">{{ item.org }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}
